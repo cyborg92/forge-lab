@@ -1,0 +1,9 @@
+# Runtime dependencies for the Forge Lab API (Stage 1b).
+# Direct dependencies only, pinned to versions proven in the previous project.
+# Not included on purpose: no vector DB, ORM, queue or AI framework yet (ADR 0012).
+
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.2
+pydantic-settings==2.16.2
+httpx==0.28.1
