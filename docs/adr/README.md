@@ -8,7 +8,7 @@ Each record states the context, the decision, its consequences, and when to revi
 | [0002](0002-monorepo-plain-folders.md) | One repository with plain folders; no Nx or Turborepo | Accepted | Partly (`apps/web`, Makefile and CI paths done; `apps/api` pending) |
 | [0003](0003-angular-csr.md) | Angular with client-side rendering | Accepted | Yes |
 | [0004](0004-no-micro-frontends.md) | No micro-frontends; lazy feature boundaries | Accepted | Partly (structure in place, no features yet) |
-| [0005](0005-fastapi-backend.md) | Python and FastAPI backend; pinned requirements now, uv lockfile before release | Accepted | Partly (skeleton and `requirements.txt`) |
+| [0005](0005-fastapi-backend.md) | Python and FastAPI backend; uv with a lockfile | Accepted | Partly (skeleton, `pyproject.toml`, `uv.lock`, CI) |
 | [0006](0006-postgresql-pgvector.md) | PostgreSQL with pgvector | Accepted | Not yet |
 | [0007](0007-sse-streaming.md) | Server-Sent Events over POST, read with `fetch` | Accepted | Not yet |
 | [0008](0008-provider-abstraction.md) | Provider protocol and normalized events; Ollama first | Accepted | Not yet |

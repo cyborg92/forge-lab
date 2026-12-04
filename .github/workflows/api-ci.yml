@@ -1,0 +1,68 @@
+name: API CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/api/**'
+      - '.github/workflows/api-ci.yml'
+  push:
+    paths:
+      - 'apps/api/**'
+      - '.github/workflows/api-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: Python API CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify API project files
+        run: |
+          test -f pyproject.toml || {
+            echo "::error::pyproject.toml not found"
+            exit 1
+          }
+
+          test -f uv.lock || {
+            echo "::error::uv.lock not found"
+            exit 1
+          }
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.13'
+          enable-cache: true
+          cache-dependency-glob: apps/api/uv.lock
+
+      - name: Install dependencies
+        # --locked fails if pyproject.toml and uv.lock disagree.
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: Run tests
+        # pytest exits with code 5 when it collects no tests. Tolerated only
+        # until the first test exists; then change this to a plain `uv run pytest`.
+        run: |
+          uv run pytest || { code=$?; [ "$code" -eq 5 ] && echo "No tests collected yet" || exit "$code"; }

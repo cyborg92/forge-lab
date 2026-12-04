@@ -15,11 +15,18 @@ tests/
 
 ## Setup
 
+Requires [uv](https://docs.astral.sh/uv/). It installs the pinned Python (`.python-version`) and the exact dependencies from `uv.lock`.
+
 ```bash
 cd apps/api
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-pytest
+uv sync --locked          # creates .venv from uv.lock
+uv run ruff check .       # lint
+uv run ruff format .      # format
+uv run pytest             # tests
 ```
+
+From the repository root the same commands are `make api-install`, `make api-lint`, `make api-format` and `make api-test`.
+
+Add a runtime dependency with `uv add <package>` and a development one with `uv add --dev <package>`; both update `pyproject.toml` and `uv.lock`, and both files are committed.
 
 See `docs/architecture/ARCHITECTURE.md` (section 4.2) for module rules and `docs/api/API_CONVENTIONS.md` for the API contract.
