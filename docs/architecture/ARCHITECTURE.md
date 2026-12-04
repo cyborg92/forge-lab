@@ -192,6 +192,7 @@ DocumentChunk  id, document_id, chunk_index, content, page_number, heading_path,
 | [0011](../adr/0011-background-processing.md) | In-process jobs first, then Redis and a worker | Lost work on restart until the worker exists |
 | [0012](../adr/0012-build-versus-library.md) | Hand-build the seams; use libraries for commodity parts | More code to own at the seams |
 | [0013](../adr/0013-privacy-invariant.md) | Privacy invariant enforced in code | Some conveniences are not offered |
+| [0014](../adr/0014-deployment-targets-and-packaging.md) | Web first, with portable seams for desktop and mobile | Desktop and mobile need extra implementations behind the seams |
 
 ## 8. Failure modes (designed handling)
 
