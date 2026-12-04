@@ -46,7 +46,7 @@ The dotted external edge is the only path by which content can leave the device,
 
 | Container | Responsibility | State |
 |---|---|---|
-| Web client (`apps/web`, currently `forge-lab-web-app/`) | All UI: shell, chat, conversations, documents, knowledge, settings. Holds no provider logic or URLs. | **Built:** shell, sidebar, navbar, shared button, theme. Features **designed**. |
+| Web client (`apps/web`) | All UI: shell, chat, conversations, documents, knowledge, settings. Holds no provider logic or URLs. | **Built:** shell, sidebar, navbar, shared button, theme. Features **designed**. |
 | API (`apps/api`) | HTTP and SSE endpoints, validation, the chat service, the context policy, provider adapters, ingestion, retrieval. | Designed |
 | PostgreSQL + pgvector | Conversations, messages, providers, documents, chunks and embeddings. | Designed |
 | Local file storage | Uploaded originals under a data directory, stored under random names. | Designed |

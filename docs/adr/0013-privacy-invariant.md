@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-04
-- Implemented: Not yet. The client currently loads fonts from a third-party CDN, which this decision requires removing.
+- Implemented: Partly. Fonts are self-hosted from npm packages (OFL-1.1) and the client makes no third-party requests. The backend rules and the no-egress test are not built yet.
 
 ## Context
 "Privacy-first" is the product's main promise. It must be a checkable rule, not a tagline, and it must stay honest: once the user picks an external model, content does leave the machine.

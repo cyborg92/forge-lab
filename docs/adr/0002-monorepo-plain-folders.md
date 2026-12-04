@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-04
-- Implemented: Partly. The web app is at `forge-lab-web-app/`; the move to `apps/web/` is pending.
+- Implemented: Partly. The web app is at `apps/web/`, with a root `Makefile` and path-filtered CI; `apps/api/` is added with the backend.
 
 ## Context
 The system has an Angular client and a Python backend that change together: a feature usually touches both, plus the API contract between them.

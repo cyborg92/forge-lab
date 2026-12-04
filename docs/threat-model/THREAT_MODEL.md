@@ -35,7 +35,7 @@
 
 | # | Threat | Mitigation | Status |
 |---|---|---|---|
-| T1 | Content silently sent to a third party (CDN, analytics, remote fonts) | Self-hosted assets only; no telemetry; a test that fails on non-loopback calls when only local providers are enabled (ADR 0013) | **Open:** the client imports Google Fonts today |
+| T1 | Content silently sent to a third party (CDN, analytics, remote fonts) | Self-hosted assets only; no telemetry; a test that fails on non-loopback calls when only local providers are enabled (ADR 0013) | Client fonts are self-hosted (**Built**); backend rules and the no-egress test are Designed |
 | T2 | Content sent to an external provider without the user realizing it | Locality badge on every model and message; first-send confirmation per conversation; secondary calls use the same provider | Designed |
 | T3 | A web page drives the local API (CSRF) | CORS allow-list; JSON-only content type on writes; desktop per-install token | Designed |
 | T4 | DNS rebinding makes a hostile domain resolve to 127.0.0.1 | Reject non-loopback `Host` headers | Designed |

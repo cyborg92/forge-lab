@@ -36,7 +36,7 @@ See [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) and the [decision recor
 ## Repository layout
 
 ```text
-forge-lab-web-app/     Angular client (moving to apps/web/)
+apps/web/              Angular client
 apps/api/              FastAPI backend (designed)
 docs/
   architecture/        system design
@@ -52,9 +52,9 @@ docs/
 Requirements: Node.js 22 and npm.
 
 ```bash
-cd forge-lab-web-app
+cd apps/web
 npm ci
-npm start            # http://localhost:4200
+npm start            # http://localhost:4200 (or `make dev` from the repo root)
 npm run lint
 npx ng test --watch=false
 npm run build:prod

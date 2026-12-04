@@ -1,6 +1,6 @@
 # Root ignore rules for the whole monorepo.
-# Patterns are NOT anchored to the root, so they keep working after
-# forge-lab-web-app/ moves to apps/web/ and apps/api/ is added.
+# Patterns are NOT anchored to the root, so they work for apps/web/ and
+# apps/api/ (added with the backend) alike.
 # Lockfiles (package-lock.json, uv.lock) are committed on purpose: CI uses `npm ci`.
 
 # --- Node / Angular --------------------------------------------------------
@@ -55,7 +55,7 @@ e2e/test-output/
 *.swp
 .DS_Store
 Thumbs.db
-# .vscode/ is handled by forge-lab-web-app/.gitignore (shared settings stay tracked)
+# .vscode/ is handled by apps/web/.gitignore (shared settings stay tracked)
 
 # --- Logs ------------------------------------------------------------------
 *.log
