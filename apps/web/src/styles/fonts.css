@@ -1,5 +1,6 @@
 body {
   font-family:
+    'Inter Variable',
     'Inter',
     -apple-system,
     BlinkMacSystemFont,
@@ -15,5 +16,5 @@ code,
 pre,
 kbd,
 .font-mono {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 }
