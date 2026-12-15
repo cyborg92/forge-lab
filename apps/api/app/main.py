@@ -5,7 +5,10 @@ import httpx2
 from fastapi import FastAPI
 
 from app.config import get_settings
+from app.health.router import router as health_router
 from app.shared.request_id import RequestIdMiddleware
+
+API_PREFIX = "/api/v1"
 
 
 @asynccontextmanager
@@ -24,6 +27,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 def create_app() -> FastAPI:
     fastapi_app = FastAPI(title="Forge Lab API", version="0.0.0", lifespan=lifespan)
     fastapi_app.add_middleware(RequestIdMiddleware)
+    fastapi_app.include_router(health_router, prefix=API_PREFIX)
     return fastapi_app
 
 
