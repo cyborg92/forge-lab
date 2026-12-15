@@ -1,10 +1,8 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
 
 import httpx2
-from pydantic import BaseModel, ValidationError
-
-from app.chat.schemas
+from pydantic import BaseModel
 
 
 class ChatTimeoutError(Exception):
@@ -16,16 +14,16 @@ class ChatServiceError(Exception):
 
 
 @dataclass(frozen=True)
+class ProviderMessage:
+    role: str
+    content: str
+
+
+@dataclass(frozen=True)
 class ChatResult:
-    answer: str
+    content: str
     prompt_tokens: int | None
     completion_tokens: int | None
-    status: str | None = None
-
-
-class ChatClient(Protocol):
-    async def generate(self, question: str) -> ChatResult: ...
-    async def generate_ground_prompt(self, question: str) -> ChatResult: ...
 
 
 class OllamaMessage(BaseModel):
@@ -43,14 +41,14 @@ class OllamaChatClient:
         self._http_client = http_client
         self._model = model
 
-    async def generate(self, question: str) -> ChatResult:
-        """Generate a chat completion for the provided question."""
+    async def generate(self, messages: Sequence[ProviderMessage]) -> ChatResult:
+        """Generate one complete (non-streaming) reply for the conversation."""
         try:
             response = await self._http_client.post(
                 "/api/chat",
                 json={
                     "model": self._model,
-                    "messages": [{"role": "user", "content": question}],
+                    "messages": [{"role": m.role, "content": m.content} for m in messages],
                     "stream": False,
                 },
             )
@@ -58,38 +56,12 @@ class OllamaChatClient:
             ollama_response = OllamaChatResponse.model_validate(response.json())
         except httpx2.TimeoutException as error:
             raise ChatTimeoutError("The chat service timed out.") from error
-        except (httpx2.HTTPError, ValidationError, ValueError) as error:
+        except (httpx2.HTTPError, ValueError) as error:
+            # ValueError also covers pydantic.ValidationError and invalid JSON.
             raise ChatServiceError("The chat service request failed.") from error
 
         return ChatResult(
-            answer=ollama_response.message.content,
-            prompt_tokens=ollama_response.prompt_eval_count,
-            completion_tokens=ollama_response.eval_count,
-        )
-
-    async def generate_ground_prompt(self, question: str) -> ChatResult:
-        """Generate and validate a grounded reply for the question."""
-        try:
-            response = await self._http_client.post(
-                "/api/chat",
-                json={
-                    "model": self._model,
-                    "messages": [{"role": "user", "content": question}],
-                    "stream": False,
-                    "format": GroundedReply.model_json_schema(),
-                },
-            )
-            response.raise_for_status()
-            ollama_response = OllamaChatResponse.model_validate(response.json())
-            reply = GroundedReply.model_validate_json(ollama_response.message.content)
-        except httpx2.TimeoutException as error:
-            raise ChatTimeoutError("The chat service timed out.") from error
-        except (httpx2.HTTPError, ValidationError, ValueError) as error:
-            raise ChatServiceError("The chat service request failed.") from error
-
-        return ChatResult(
-            answer=reply.answer,
-            status=reply.status,
+            content=ollama_response.message.content,
             prompt_tokens=ollama_response.prompt_eval_count,
             completion_tokens=ollama_response.eval_count,
         )
