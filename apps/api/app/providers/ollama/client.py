@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import httpx2
 from pydantic import BaseModel
 
+from app.providers.model_provider import ProviderMessage
+
 
 class ChatTimeoutError(Exception):
     pass
@@ -11,12 +13,6 @@ class ChatTimeoutError(Exception):
 
 class ChatServiceError(Exception):
     pass
-
-
-@dataclass(frozen=True)
-class ProviderMessage:
-    role: str
-    content: str
 
 
 @dataclass(frozen=True)

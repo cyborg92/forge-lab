@@ -1,12 +1,8 @@
 import httpx2
 import pytest
 
-from app.providers.ollama.client import (
-    ChatServiceError,
-    ChatTimeoutError,
-    OllamaChatClient,
-    ProviderMessage,
-)
+from app.providers.model_provider import ProviderMessage
+from app.providers.ollama.client import ChatServiceError, ChatTimeoutError, OllamaChatClient
 
 MESSAGES = [ProviderMessage(role="user", content="hello")]
 
