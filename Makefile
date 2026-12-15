@@ -1,32 +1,46 @@
-# Root commands. Each target delegates to the app that owns it.
+# Root commands. Run them from the repository root.
+# web-* targets belong to apps/web, api-* targets to apps/api. The unprefixed
+# install, lint, format and test run both apps.
 
 WEB := apps/web
 API := apps/api
 
-.PHONY: install dev test lint format build api-install api-lint api-format api-test
+.PHONY: install lint format test \
+	web-install web-dev web-lint web-format web-test web-build \
+	api-install api-dev api-lint api-format api-test
 
-install:
+install: web-install api-install
+lint: web-lint api-lint
+format: web-format api-format
+test: web-test api-test
+
+# --- Web (npm) ---
+
+web-install:
 	cd $(WEB) && npm ci
 
-dev:
+web-dev:
 	cd $(WEB) && npm start
 
-test:
-	cd $(WEB) && npx ng test --watch=false
-
-lint:
+web-lint:
 	cd $(WEB) && npm run lint
 
-format:
+web-format:
 	cd $(WEB) && npm run format
 
-build:
+web-test:
+	cd $(WEB) && npx ng test --watch=false
+
+web-build:
 	cd $(WEB) && npm run build:prod
 
-# --- API (uv): run `uv sync` first; uv creates and manages apps/api/.venv ---
+# --- API (uv): creates and manages apps/api/.venv ---
 
 api-install:
 	cd $(API) && uv sync --locked
+
+api-dev:
+	cd $(API) && uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 api-lint:
 	cd $(API) && uv run ruff check .

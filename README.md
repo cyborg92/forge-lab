@@ -54,7 +54,7 @@ Requirements: Node.js 22 and npm.
 ```bash
 cd apps/web
 npm ci
-npm start            # http://localhost:4200 (or `make dev` from the repo root)
+npm start            # http://localhost:4200 (or `make web-dev` from the repo root)
 npm run lint
 npx ng test --watch=false
 npm run build:prod
