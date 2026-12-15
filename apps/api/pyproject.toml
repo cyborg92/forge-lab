@@ -9,7 +9,9 @@ dependencies = [
     "uvicorn[standard]>=0.54",
     "pydantic>=2.14",
     "pydantic-settings>=2.16",
-    "httpx>=0.28",
+    "httpx2>=2.18.1",
+    # Cap: fastapi 0.165.1 breaks with opentelemetry-api 1.46 (get_logger signature).
+    "opentelemetry-api>=1.44,<1.46",
 ]
 
 [dependency-groups]
