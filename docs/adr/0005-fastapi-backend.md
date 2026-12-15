@@ -10,11 +10,11 @@ The backend is mostly AI integration: streaming model calls, document parsing, e
 A shipped product also needs reproducible builds: the same source must produce the same dependency set on a developer machine, in CI and in a container image.
 
 ## Decision
-Python 3.12 or newer with FastAPI, Pydantic v2, async httpx (one shared client per lifespan, explicit timeouts), and pytest and ruff for tests and lint. The OpenAPI schema generates the TypeScript client in `packages/api-contracts`.
+Python 3.12 or newer with FastAPI, Pydantic v2, async httpx2 (one shared client per lifespan, explicit timeouts), and pytest and ruff for tests and lint. The OpenAPI schema generates the TypeScript client in `packages/api-contracts`.
 
 **Dependency management:** `pyproject.toml` declares the dependencies (lower bounds) and the tool configuration for pytest and ruff; `uv.lock` pins every dependency, with hashes. uv is the development and build tool: developers run `uv sync --locked`, and CI installs the same way, which fails if the two files disagree. The Python version is pinned in `.python-version`, and `requires-python` states the supported floor. uv is not a runtime dependency and is not shipped to users. A `requirements.txt` can be exported from the lock for tools that expect one (`uv export`).
 
-The core install stays small (FastAPI, httpx, Pydantic). Heavier libraries, such as document parsing, go behind optional extras so that lighter distributions (see [ADR 0014](0014-deployment-targets-and-packaging.md)) do not carry them.
+The core install stays small (FastAPI, httpx2, Pydantic). Heavier libraries, such as document parsing, go behind optional extras so that lighter distributions (see [ADR 0014](0014-deployment-targets-and-packaging.md)) do not carry them.
 
 ## Consequences
 - Async I/O suits long-lived streams. Blocking work (PDF parsing) must run off the event loop or in the worker.
